@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+  <head>
+    <title>Crie sua Primeira Aplicação Web com Shiny</title>
+    <meta charset="utf-8" />
+    <meta name="author" content="Slides baseados no material das Ladies Jessica Minnier, Érica Castilho e Alison Presmanes Hill" />
+    <script src="libs/header-attrs/header-attrs.js"></script>
+    <link href="libs/remark-css/default.css" rel="stylesheet" />
+    <link href="libs/remark-css/rladies.css" rel="stylesheet" />
+    <link href="libs/remark-css/rladies-fonts.css" rel="stylesheet" />
+  </head>
+  <body>
+    <textarea id="source">
+class: center, middle, inverse, title-slide
+
+.title[
+# Crie sua Primeira Aplicação Web com Shiny
+]
+.subtitle[
+## 5º R Day
+]
+.author[
+### Slides baseados no material das Ladies Jessica Minnier, Érica Castilho e Alison Presmanes Hill
+]
+.date[
+### 24 de setembro de 2025
+]
+
+---
+
+
+
+
+
+
+
+
+class: center, middle
+
+
+# Por que Shiny?
+
+
+---
+
+background-image: url("https://media.giphy.com/media/c3MEOYK3O8POo/giphy.gif")
+background-position: 50% 50%
+class: center, inverse
+
+
+---
+
+background-image: url(figs/spreadsheetcombo.png)
+background-position: center;
+
+class: middle, center
+
+
+
+---
+
+class: center, middle
+
+# Motivação
+
+## Muitas tabelas que precisam ser representadas!!
+
+---
+
+## Motivação
+
+###Você pode fazer mais um gráfico? Obrigada! 
+
+### Mas, agora preciso de mais um gráfico, acho que pode ter uma relação diferente só com esse grupo de observações.
+
+### Ok, mas precisava de mais uma análise, pode ser? Ah agora sim acho que acabou a análise, mas peraí, acho que preciso de mais um, adivinha, gráfico? Análise? Filtro de observações, ...
+
+
+---
+
+## Motivação
+
+&lt;img src="figs/heatmap_start.png" width="70%" /&gt;
+
+
+---
+
+
+
+background-image: url("https://media.giphy.com/media/TseBjMu53JgWc/giphy.gif")
+background-position: 50% 50%
+background-size: 40%
+class: center, inverse
+
+---
+
+# Você pode fazer mais um gráfico? O problema dessa pergunta é:
+
+
+---
+
+
+
+background-image: url(figs/toomanyplots.png)
+background-repeat: repeat-x;
+
+
+
+---
+
+
+
+# Você pode fazer mais um gráfico? O problema dessa pergunta é:
+
+
+# Dependendo do banco há "infinitas" possibilidades e combinações de variáveis ou/e de filtros.
+
+---
+
+
+# Como resolver isso? 
+
+--
+
+background-image: url(figs/shinyhex.png)
+background-position: 50% 50%
+background-size: 50%
+
+
+---
+
+# Minha motivação
+
+### Núcleo de Avaliação da Unidade (NAU): representar diferentes combinações possíveis de variáveis de avaliação  &lt;font style="color: darkorange;"&gt; &lt;/font&gt;
+
+### Projeto com o Ministério da Saúde: Organizar dados do SINASC (Sistema Nacional de Nascidos Vivos) &lt;font style="color: darkorange;"&gt; Explorar, visualizar, divulgar&lt;/font&gt;
+
+---
+
+class: middle, center, inverse
+
+# Motivação de todos:
+
+
+
+## Divulgação!
+
+--
+
+## Interatividade entre o usuário! 
+
+--
+
+## Pode ser que precisemos focar em variáveis específicas, ou em grupo de observações, com o shiny podemos juntar todas as possibilidades!!! 
+
+
+---
+
+#  *Collaborator:* "Como posso compartilhar os meus dados"
+
+--
+
+&lt;img src="figs/shinyapp_ht.png"&gt;&lt;/img&gt;
+&lt;https://kcvi.shinyapps.io/START_HT/&gt;
+
+
+---
+
+# *Estatísticos/Cientistas de dados*: &lt;br&gt;"Como fazer as pessoas utilizarem a metodologia que eu criei ou o meu pacote?"
+
+--
+
+&lt;img src="figs/qvalue.png"&gt;&lt;/img&gt;
+
+
+---
+
+# *Estatísticos/Cientistas de dados*: &lt;br&gt; Olhe a análise que eu fiz!!
+
+--
+
+&lt;img src="figs/phillyschools.png"&gt;&lt;/img&gt;
+&lt;https://gallery.shinyapps.io/TSupplyDemand/&gt;
+
+
+---
+
+# *Estatísticos/Cientistas de dados*: &lt;br&gt; Visualização em mapas!
+
+--
+
+&lt;img src="figs/mapa_shiny.png"&gt;&lt;/img&gt;
+&lt;https://shiny.posit.co/r/gallery/&gt;
+
+
+---
+
+# *Ensinar R e estatística! (`learnr`)
+
+--
+
+&lt;img src="figs/learnr.png"&gt;&lt;/img&gt;
+&lt;https://minnier.shinyapps.io/ODSI_continuousData/&gt;
+
+---
+
+# Resumindo;
+
+## O que é Shiny:
+
+* Pacote do R.
+
+* Permite criar apps interativos.
+
+* Esses apps podem ficar disponíveis no seu usuário na página do shiny.io.
+
+* Podem ser inseridos em arquivos R Markdown
+
+## Uma ótima ferramenta para apresentar resultados de qualquer análise de dados.
+
+---
+
+# Cursos on-line: 
+
+## R for the Rest of Us
+&lt;https://rfortherestofus.com/courses/shiny&gt;
+
+
+
+## Datacamp
+&lt;https://www.datacamp.com/tracks/shiny-fundamentals-with-r&gt;
+
+---
+
+## Posit
+
+
+&lt;img src="figs/curso_posit.png" width="120%" /&gt;
+
+
+
+---
+
+## Livro by Hadley Wickham
+&lt;https://mastering-shiny.org/&gt;
+
+
+&lt;img src="figs/livro_shiny.png" width="100%" /&gt;
+
+---
+
+
+## Appsilon
+
+&lt;https://www.appsilon.com/post/shiny-fluent-tutorial&gt;
+
+
+&lt;img src="figs/apsilon_curso.png" width="100%" /&gt;
+
+
+---
+
+# Inspirações
+
+### &lt;https://shiny.posit.co/r/gallery/&gt;
+
+### &lt;https://www.appsilon.com/shiny-demo-gallery&gt;
+
+### &lt;https://r.tquant.eu/&gt;
+
+### &lt;https://www.appsilon.com/post/r-shiny-in-life-sciences-examples&gt;
+
+
+
+---
+
+
+# COMEÇANDO PELO COMEÇO...
+
+### É necessário já ter uma certa habilidade com o R.
+
+### O Shiny possui sua lógica própria.
+
+### Todos gráficos e análises realizadas no R podem se incluídas dentro do seu App.
+
+### Como eu comecei?
+
+---
+
+# Como eu comecei?
+
+
+
+### Editando os apps que encontrava online.
+
+
+---
+
+# Como eu comecei?
+
+
+### Esse é o caminho mais longo.
+
+### Não entende a lógica e faz o código na força bruta.
+
+### Como eu recomendo?
+
+### Entenda lógica das funções.
+
+---
+
+
+# COMPONENTES DO APLICATIVO
+
+### Todo o aplicativo tem dois componentes:
+
+### ui.r e server.R
+
+---
+
+# ui.r
+
+
+### Aqui é onde está a interface com o usário.
+
+### Onde podemos escolher o filtro, tamanho de amostra, gráfico, ...
+
+### Título, como as informações serão apresentadas, o que será apresentado.
+
+###  O R cria um arquivo Html a partir do seu código.
+
+
+
+---
+
+# server.r
+
+### Instruções para o servidor.
+
+### Nessa parte você coloca todo seu código.
+
+### Suas análises, a construção dos gráficos, etc.
+
+### O servidor vai fazer tudo sozinho a partir das suas instruções e ele vai interagir com o usuário.
+
+### Aqui está o coração do seu código.
+
+---
+
+# Frontend – Interface do Usuário - ui.r
+
+### Camada de apresentação — tudo que o usuário vê e manipula.
+
+### **No Shiny:** definido na função `ui` (ex.: `fluidPage()`, `dashboardPage()`).
+
+### **Elementos típicos:**
+  
+  - Inputs: `sliderInput()`, `selectInput()`, `textInput()`, `fileInput()`
+  - Outputs: `plotOutput()`, `tableOutput()`, `textOutput()`
+  - Layout: painéis, abas, colunas, CSS/HTML extras.
+
+
+
+---
+
+# Frontend – Interface do Usuário - ui.r
+
+
+### Sua **Função principal** é exibir resultados e enviar ações do usuário para o servidor.
+
+
+---
+
+# Backend – Lógica do Servidor - server.r
+
+### É a camada de processamento.
+
+### Principais tarefas:**
+  - Processar dados recebidos do frontend.
+  - Executar cálculos, simulações, estimar modelos...
+  - Gerar saídas (gráficos, tabelas, texto) para exibição na interface.
+
+
+---
+
+
+# Backend – Lógica do Servidor - server.r
+
+
+### “cérebro” do app — cálculos, regras e reatividade.
+
+
+---
+
+# O app é a combinação do frontend (ui) e do backend (server)
+
+### frontend
+- envia as ações do usuário para o **backend**.
+- “cara” do app Shiny — inputs e outputs.  
+
+### backend
+- processa as entradas e devolve **outputs**.
+- Tudo é recalculado automaticamente quando um input muda,  
+  sem necessidade de recarregar a página.
+
+---
+
+# App.R
+
+### É possível colocar as duas componentes ui.R e server.R em um único arquivo o app.R
+
+### Isso pode ser um problema dependendo do tamanho do seu código
+
+### Seu código vai crescendo à medida que vai acrescentando mais ferramentas, o programa pode ficar muito grande e fica mais complicado de descobrir erros.
+
+### Dica: divida o seu código em pedaços .R
+---
+
+# Estrutura básica do arquivo ui.R
+
+
+``` r
+ui &lt;- fluidPage(
+  # *Input() functions,
+  # *OUtput() functions
+
+)
+```
+
+---
+
+# Estrutura básica do arquivo ui.R
+## Input
+
+* Funções de entrada dos dados.
+* Vão depender do tipo de informação você precisa coletar.
+* Usuário vai digitar um número? 
+
+
+
+``` r
+numericInput(inputId, label, value, min=NA, max=NA, step=NA, width = NULL)
+```
+
+* _inputId_ é o nome da variável no seu código.
+* _label_ é o nome que vai aparecer para o usuário
+* _value_ o valor usado antes do usuário digitar qualquer valor ( é sempre necessário)
+* _Opcionais_: 
+
+* min, max faixa de valores permitidos 
+* step se não quiser permitir números quebrados 
+* width é a larguda da caixa
+
+---
+
+## Input
+
+O usuário vai selecionar uma opção?
+
+
+
+``` r
+selectInput(inputId, label, choices, selected = NULL, multiple = FALSE, selectize = TRUE, width = NULL, size = NULL)
+```
+
+* inputId é o nome da variável no seu código.
+
+* label é o nome que vai aparecer para o usuário
+
+* choices as opções que ele terá (Grêmio, Inter)
+
+* Opcionais: selected a opção selecionada por default (considera a primeira se deixar em branco) 
+
+* _multiple_ permite selecionar mais de uma opção
+
+---
+
+# Exemplo: 
+
+
+&lt;img src="figs/k_means.png"&gt;&lt;/img&gt;
+
+
+---
+
+# Outras opções de layout: 
+
+
+&lt;img src="figs/outras_opcoes.png"&gt;&lt;/img&gt;
+
+---
+
+
+# Output()
+
+
+* Funções de saída dos dados.
+
+* Podem ser o resultado de qualquer tipo de análise.
+
+* Gráficos, tabelas, figuras, textos, mapas, etc.
+
+
+&lt;img src="figs/output_tabela.png"&gt;&lt;/img&gt;
+
+---
+
+### A função deve ser inserida no arquivo ui.R
+
+&lt;img src="figs/plot_output.png"&gt;&lt;/img&gt;
+
+
+
+---
+
+# Exemplo: 
+
+
+
+``` r
+ui = fluidPage(
+  sliderInput(inputId = "num",
+              label = "escolha um numero",
+              value = 30, min = 1, max = 100),
+  plotOutput("hist")
+)
+
+server = function(input, output) {}
+
+shinyApp(ui = ui, server = server)
+```
+
+---
+
+# Exemplo:
+
+### Resultado da função anterior
+
+&lt;img src="figs/hist_nao_server.png"&gt;&lt;/img&gt;
+
+
+---
+
+# Exemplo: 
+
+
+* Vamos definir o que é o objeto hist.
+* Isso será feito no arquivo server.r
+* O formato de saída é output$nome_objeto
+
+
+
+``` r
+server = function(input, output){
+  output$hist = #code
+}
+```
+
+---
+
+# Exemplo: 
+
+
+* Para que o objeto de saída seja atualizado de acordo com as entradas ele tem que ser reativo
+* Ele deve ser uma função do tipo render.
+* Caso contrário ele é estático e não pode depender do input
+
+
+
+``` r
+server = function(input, output){
+  output$hist = renderPlot({
+    
+  })
+}
+```
+
+---
+
+# Exemplo:
+
+* As funções do tipo render acompanham os tipos de output
+
+&lt;img src="figs/output2.png"&gt;&lt;/img&gt;
+
+---
+# Exemplo:
+
+* Vamos fazer um histograma de uma amostra de uma normal padrão de tamanho 100.
+
+
+``` r
+renderPlot({his(rnorm(100))
+  })
+```
+
+* _renderPlot_ é o tipo de objeto
+
+* _hist_ é o código que constroi o objeto
+
+---
+
+# Exemplo:
+
+
+
+``` r
+server = function(input, output){
+  output$hist = renderPlot({
+    title = "amostra aleatoria de uma normal de tamanho 100",
+    hist(rnorm(100)), main=title
+    
+  })
+}
+```
+
+---
+
+# Exemplo:
+
+* No exemplo anterior não usamos o input() na função.
+* Vamos supor que o tamanho da amostra não será fixo em 100.
+* O usuário vai determinar o tamanho da amostra.
+* Esse valor estará salvo no objeto “num”
+
+
+
+``` r
+sliderInput(inputId = "num", ...)
+
+#input$num
+```
+
+---
+
+# Exemplo:
+
+* Esse valor vai ser atualizado de acordo com o que o usuário escolher.
+
+&lt;img src="figs/input_num.png"&gt;&lt;/img&gt;
+
+
+---
+# Exemplo:
+
+* Esse valor agora será usado para definir o tamanho da amostra.
+
+
+
+``` r
+server = function(input, output){
+  output$hist = renderPlot({
+    hist(rnorm(input$num))
+    
+  })
+}
+```
+
+---
+
+# Exemplo:
+
+### Resultado
+
+* Se modificar o valor escolhido o gráfico atualiza automaticamente (e rapidamente se o processamento no arquivo server não for demorado!)
+
+
+&lt;img src="figs/histograma.png"&gt;&lt;/img&gt;
+
+
+
+---
+
+
+
+# Shiny: básico
+
+
+``` r
+# what you see, client side
+ui &lt;- fluidPage(
+  
+
+)
+```
+
+
+``` r
+# Cálculos aqui!
+server &lt;- function(input, output) {
+  
+  
+  
+  
+}
+```
+
+
+
+``` r
+# run the app!
+shinyApp(ui = ui, server = server)
+```
+
+
+---
+
+
+# Shiny 
+
+
+``` r
+ui &lt;- fluidPage(
+  titlePanel("Histograma Interativo"),
+  
+  sidebarLayout(
+    sidebarPanel(
+      sliderInput(
+        inputId = "n",
+        label   = "Número de observações:",
+        min     = 10,
+        max     = 1000,
+        value   = 100,
+        step    = 10
+      ),
+      sliderInput(
+        inputId = "bins",
+        label   = "Número de bins:",
+        min     = 5,
+        max     = 50,
+        value   = 20
+      )
+    ),
+    
+    mainPanel(
+      plotOutput("histPlot")
+    )
+  )
+)
+```
+
+
+---
+
+# Shiny 
+
+
+``` r
+server &lt;- function(input, output, session) {
+  
+  output$histPlot &lt;- renderPlot({
+    # gera dados aleatórios
+    x &lt;- rnorm(input$n)
+    
+    ggplot(data.frame(x), aes(x)) +
+      geom_histogram(bins = input$bins,
+                     fill = "steelblue",
+                     color = "white") +
+      labs(
+        title = paste("Histograma de", input$n, "observações"),
+        x = "Valores",
+        y = "Frequência"
+      ) +
+      theme_minimal(base_size = 16)
+  })
+}
+
+
+shinyApp(ui = ui, server = server)
+```
+
+---
+
+
+# Como colocar seu App on-line
+
+1. Crie uma conta no http://www.shinyapps.io/
+
+2. Passo 2: Rode o app na sua máquina e clique em Publish
+
+3. Veja no seu usuário do &lt;http://www.shinyapps.io/&gt; qual a sua chave de acesso.
+
+4. Cole a chave de acesso no quadro do seu Rstudio
+
+
+---
+
+# Como colocar seu App on-line
+
+
+
+&lt;img src="figs/codigo_shiny.png" width="100%" /&gt;
+
+
+
+---
+
+# Dicas: 
+
+### Você só consegue colocar online no máximo 5 apps por conta.
+
+### Aplicativo tem um limites de horas.
+
+### Se várias pessoas ficarão horas olhando os resultados ou o app for muito pesado, vai precisar de uma conta paga.
+
+
+---
+
+
+# Dicas: 
+
+### Todas as bases de dados usadas devem ser copiadas para a pasta do seu app. 
+
+### Não é possível trabalhar com palavras acentuadas nos arquivos do app.
+
+### Dica: se sua base de dados é muito grande, ou a análise leva muito tempo, salve as bases pré-processadas. Como o aplicativo no site do shiny.io faz tudo em tempo real, pode levar muito tempo para abrir os resultados.
+
+
+---
+
+
+# SUPER Dica
+
+&lt;img src="figs/chat_gpt.png" width="100%" /&gt;
+
+
+---
+
+
+# Um exemplo: app STAR
+
+&lt;font style="color: darkorange;"&gt;S&lt;/font&gt;hiny 
+&lt;font style="color: darkorange;"&gt;T&lt;/font&gt;ranscriptome
+&lt;font style="color: darkorange;"&gt;A&lt;/font&gt;nalysis
+&lt;font style="color: darkorange;"&gt;R&lt;/font&gt;esource
+&lt;font style="color: darkorange;"&gt;T&lt;/font&gt;ool
+
+&lt;br&gt;
+Github: [https://github.com/jminnier/STARTapp](https://github.com/jminnier/STARTapp)
+
+&lt;br&gt;
+&lt;font style="color: green;"&gt;
+DATA = &lt;em&gt;RNA-seq gene expression&lt;/em&gt;
+&lt;/font&gt;
+
+&lt;img src="figs/spreadsheet_annotated.png"/&gt;
+
+---
+
+# Tour muito rápido
+
+&lt;img src="figs/screencast2_gif.png" /&gt;
+
+---
+
+# Tour muito rápido
+
+&lt;img src="figs/screencast3.gif" /&gt;
+
+&lt;!--- https://gist.github.com/dergachev/4627207 for screencast to gif ---&gt;
+
+
+---
+
+# Distribuição dos dados, interatividade
+
+![start_boxplot](figs/start_boxplots.png)
+
+---
+
+# Análise de resultados, interatividade
+
+![start_volcano](figs/start_volcano.png)
+
+---
+
+# Análise exploratória, interatividade
+
+![start_scatter](figs/start_scatterplot.png)
+
+---
+
+
+# Importante saber quais serão os usuários do aplicativo!
+
+## Examplo: START app
+
+- provavelmente biólogos
+- o aplicativo não pode ser usado para codificação ou grandes conjuntos de dados
+
+&lt;img src="figs/noun_1067136_cc.png" width="300px"&gt;&lt;/img&gt;
+
+
+---
+
+
+
+# Desafios: 
+
+Fazer que a busca seja interativa  &lt;/font&gt; boxes/filtros + &lt;font style="color: darkorange;"&gt;Reactive visualization&lt;/font&gt;
+
+&lt;img src="figs/start_search.gif" /&gt;
+
+
+---
+
+
+
+# Landing page - Onde eu estou?
+
+- &lt;font style="color: darkorange;"&gt;Mostra&lt;/font&gt; o que o app podefazer
+
+Bonus: [Jasmine Dumas](https://jasdumas.github.io/) has a [`shinyLP`](https://github.com/jasdumas/shinyLP) package to help!
+&lt;img src="figs/shinylp.jpg"&gt;&lt;/img&gt;
+
+
+
+---
+
+
+# Mais dicas
+
+### Teste primeiro
+   
+- Testar o aplicativo antes de disponibilizá-lo pode poupar muita dor de cabeça (packages: [`testthat`](http://testthat.r-lib.org/), [`shinytest`](https://rstudio.github.io/shinytest/))
+
+### Se o aplicativo precisar do upload de um banco de dados, execute testes com diferentes bancos
+    
+-  Crie arquivo .Md de plots
+
+### Segurança
+
+- Análise de segurança de aplicativos públicos versus versão comercial
+
+
+---
+
+
+[homebrewR by David Stephens](https://davesteps.shinyapps.io/homebrewR/)
+&lt;img src="figs/homebrewr.png"&gt;&lt;/img&gt;
+
+
+---
+
+class: inverse, middle, center
+
+# Seja criativo e Diverta-se!  
+
+
+---
+
+background-image: url("https://media.giphy.com/media/UqjSzv18agbgk/giphy.gif")
+background-position: 50% 50%
+class: center, inverse
+
+
+
+
+
+
+---
+
+background-position: 50% 50%
+class: center, inverse, middle
+
+
+# Obrigada!
+    </textarea>
+<style data-target="print-only">@media screen {.remark-slide-container{display:block;}.remark-slide-scaler{box-shadow:none;}}</style>
+<script src="https://remarkjs.com/downloads/remark-latest.min.js"></script>
+<script>var slideshow = remark.create({
+  "highlightStyle": "github",
+  "highlightLines": true,
+  "countIncrementalSlides": false
+});
+if (window.HTMLWidgets) slideshow.on('afterShowSlide', function (slide) {
+  window.dispatchEvent(new Event('resize'));
+});
+(function(d) {
+  var s = d.createElement("style"), r = d.querySelector(".remark-slide-scaler");
+  if (!r) return;
+  s.type = "text/css"; s.innerHTML = "@page {size: " + r.style.width + " " + r.style.height +"; }";
+  d.head.appendChild(s);
+})(document);
+
+(function(d) {
+  var el = d.getElementsByClassName("remark-slides-area");
+  if (!el) return;
+  var slide, slides = slideshow.getSlides(), els = el[0].children;
+  for (var i = 1; i < slides.length; i++) {
+    slide = slides[i];
+    if (slide.properties.continued === "true" || slide.properties.count === "false") {
+      els[i - 1].className += ' has-continuation';
+    }
+  }
+  var s = d.createElement("style");
+  s.type = "text/css"; s.innerHTML = "@media print { .has-continuation { display: none; } }";
+  d.head.appendChild(s);
+})(document);
+// delete the temporary CSS (for displaying all slides initially) when the user
+// starts to view slides
+(function() {
+  var deleted = false;
+  slideshow.on('beforeShowSlide', function(slide) {
+    if (deleted) return;
+    var sheets = document.styleSheets, node;
+    for (var i = 0; i < sheets.length; i++) {
+      node = sheets[i].ownerNode;
+      if (node.dataset["target"] !== "print-only") continue;
+      node.parentNode.removeChild(node);
+    }
+    deleted = true;
+  });
+})();
+// add `data-at-shortcutkeys` attribute to <body> to resolve conflicts with JAWS
+// screen reader (see PR #262)
+(function(d) {
+  let res = {};
+  d.querySelectorAll('.remark-help-content table tr').forEach(tr => {
+    const t = tr.querySelector('td:nth-child(2)').innerText;
+    tr.querySelectorAll('td:first-child .key').forEach(key => {
+      const k = key.innerText;
+      if (/^[a-z]$/.test(k)) res[k] = t;  // must be a single letter (key)
+    });
+  });
+  d.body.setAttribute('data-at-shortcutkeys', JSON.stringify(res));
+})(document);
+(function() {
+  "use strict"
+  // Replace <script> tags in slides area to make them executable
+  var scripts = document.querySelectorAll(
+    '.remark-slides-area .remark-slide-container script'
+  );
+  if (!scripts.length) return;
+  for (var i = 0; i < scripts.length; i++) {
+    var s = document.createElement('script');
+    var code = document.createTextNode(scripts[i].textContent);
+    s.appendChild(code);
+    var scriptAttrs = scripts[i].attributes;
+    for (var j = 0; j < scriptAttrs.length; j++) {
+      s.setAttribute(scriptAttrs[j].name, scriptAttrs[j].value);
+    }
+    scripts[i].parentElement.replaceChild(s, scripts[i]);
+  }
+})();
+(function() {
+  var links = document.getElementsByTagName('a');
+  for (var i = 0; i < links.length; i++) {
+    if (/^(https?:)?\/\//.test(links[i].getAttribute('href'))) {
+      links[i].target = '_blank';
+    }
+  }
+})();
+// adds .remark-code-has-line-highlighted class to <pre> parent elements
+// of code chunks containing highlighted lines with class .remark-code-line-highlighted
+(function(d) {
+  const hlines = d.querySelectorAll('.remark-code-line-highlighted');
+  const preParents = [];
+  const findPreParent = function(line, p = 0) {
+    if (p > 1) return null; // traverse up no further than grandparent
+    const el = line.parentElement;
+    return el.tagName === "PRE" ? el : findPreParent(el, ++p);
+  };
+
+  for (let line of hlines) {
+    let pre = findPreParent(line);
+    if (pre && !preParents.includes(pre)) preParents.push(pre);
+  }
+  preParents.forEach(p => p.classList.add("remark-code-has-line-highlighted"));
+})(document);</script>
+
+<script>
+slideshow._releaseMath = function(el) {
+  var i, text, code, codes = el.getElementsByTagName('code');
+  for (i = 0; i < codes.length;) {
+    code = codes[i];
+    if (code.parentNode.tagName !== 'PRE' && code.childElementCount === 0) {
+      text = code.textContent;
+      if (/^\\\((.|\s)+\\\)$/.test(text) || /^\\\[(.|\s)+\\\]$/.test(text) ||
+          /^\$\$(.|\s)+\$\$$/.test(text) ||
+          /^\\begin\{([^}]+)\}(.|\s)+\\end\{[^}]+\}$/.test(text)) {
+        code.outerHTML = code.innerHTML;  // remove <code></code>
+        continue;
+      }
+    }
+    i++;
+  }
+};
+slideshow._releaseMath(document);
+</script>
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+(function () {
+  var script = document.createElement('script');
+  script.type = 'text/javascript';
+  script.src  = 'https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML';
+  if (location.protocol !== 'file:' && /^https?:/.test(script.src))
+    script.src  = script.src.replace(/^https?:/, '');
+  document.getElementsByTagName('head')[0].appendChild(script);
+})();
+</script>
+  </body>
+</html>
